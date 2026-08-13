@@ -1,0 +1,19 @@
+Nikka-DB — a small Scala 3 key-value database (rewrite of a Rust original) with
+a binary TLV-over-TCP protocol: strings, u8 ints, deques, regex key lookups,
+transactions, WAL + backups.
+
+The canonical agent guide is AGENTS.md — follow it. Essentials:
+
+- Packages: nikka.shared (protocol), nikka.server (db/trie/server),
+  nikka.client, nikka.samples.
+- Build/test: `sbt compile`, `sbt test` (serial + forked), `sbt scalafmtAll`.
+  Always format before committing; CI runs scalafmtCheckAll.
+- Style: Scala 3 significant indentation, enum for sums, given/using for the
+  serialization typeclasses, maxColumn = 110.
+- Never break the binary format: unsigned bytes via Bytes.u / Bytes.sizeByte;
+  stable Action (1-13) and ContentType (0-5) opcodes; trie sentinel is the null
+  char; Value payloads are Vector[Byte] for structural equality; keep
+  encoder/decoder pairs symmetric and update ProtocolSpec on format changes.
+- Request handlers in Processing stay pure over an already-locked NikkaDb;
+  locking lives in ClientConn.processAction (read lock for GET/REGEX, write lock
+  for mutations).
