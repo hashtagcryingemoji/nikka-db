@@ -1,0 +1,21 @@
+# sbt / Scala
+target/
+project/target/
+project/project/
+.bsp/
+.bloop/
+.metals/
+.scala-build/
+
+# runtime artifacts
+*.nikka
+!example.config.nikka
+backup.nikka
+wal.nikka
+
+# IDE
+.idea/
+*.iml
+
+# OS
+.DS_Store
